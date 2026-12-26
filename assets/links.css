@@ -1,4 +1,4 @@
-/* links/ and giveaway/. Tokens and fonts come from brand.css. */
+/* links/, giveaway/ and newsletter/. Tokens and fonts come from brand.css. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body,h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
@@ -207,4 +207,31 @@ html[data-giveaway="closed"] .wrap>.foot{border-top:0}
 }
 @media (min-width:960px){.uses dl>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:baseline}.uses dd{margin-top:0}}
 @media (min-width:700px) and (max-width:959px){.band h2{font-size:2.25rem}}
+/* ---------- newsletter/ ---------- */
+.nl .hero h1 em{display:block;white-space:nowrap;font-size:1.32em;line-height:1;color:var(--cobalt);margin-top:.06em}
+.nl .claim{margin-top:1.25rem;scroll-margin-top:1rem}
+.gets{margin-top:1.75rem;border-bottom:1.5px solid var(--ink)}
+.gets>div{border-top:1.5px solid var(--ink);padding:.75rem 0;display:grid;grid-template-columns:7rem 1fr;gap:.75rem;align-items:baseline}
+.gets dt{font-weight:850;font-size:1.125rem;letter-spacing:-.03em}
+.gets dd{line-height:1.4}
+.inside .clock{font-size:1.0625rem;line-height:1.5;max-width:28rem;margin-top:1rem}
+.sheet{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--yellow);margin:2rem 6px 0 0;padding:1.125rem 1rem 1.25rem}
+.sheet .from{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.35;color:var(--muted);padding-bottom:1rem;border-bottom:1.5px solid var(--ink)}
+.sheet .from img{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%}
+.sheet .from strong{display:block;font-weight:750;font-size:1rem;color:var(--ink)}
+.sheet li{padding:1rem 0}
+.sheet li+li{border-top:1.5px solid var(--rule)}
+.sheet h3{font-size:1.3125rem;line-height:1.15}
+.sheet li p{margin-top:.3125rem;line-height:1.45}
+.sheet .sign{font:italic 900 1.625rem/1 var(--serif);color:var(--cobalt);border-top:1.5px solid var(--ink);padding-top:1.125rem}
+.also{margin-top:1.5rem;font-size:.9375rem}
+@media (max-width:699px){.nl .hero .sticker{position:static}.nl .hero h1{margin-top:.75rem}}
+@media (min-width:700px){
+ .nl .hero .wrap.main{padding-bottom:3.5rem}
+ .nl .claim{margin-top:0}
+ .gets{grid-column:1;grid-row:2;align-self:end;margin-top:2.25rem}
+ .inside .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);column-gap:clamp(2.25rem,5vw,5rem);align-items:center}
+ .sheet{margin-top:0;padding:1.75rem 1.75rem 1.875rem}
+ .sheet h3{font-size:1.5rem}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}

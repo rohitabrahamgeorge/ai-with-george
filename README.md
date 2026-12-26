@@ -1,12 +1,13 @@
 # AI with George
 
-The site, link-in-bio page, giveaway page and email signup for [@ai.with.george](https://www.instagram.com/ai.with.george/).
+The site, link-in-bio page, giveaway page and newsletter page for [@ai.with.george](https://www.instagram.com/ai.with.george/).
 
 | Page | File | Address once live |
 | --- | --- | --- |
 | Main page | `index.html` | https://rohitabrahamgeorge.github.io/ai-with-george/ |
 | Link in bio | `links/index.html` | https://rohitabrahamgeorge.github.io/ai-with-george/links/ |
 | Giveaway | `giveaway/index.html` | https://rohitabrahamgeorge.github.io/ai-with-george/giveaway/ |
+| Newsletter | `newsletter/index.html` | https://rohitabrahamgeorge.github.io/ai-with-george/newsletter/ |
 | Privacy | `privacy.html` | https://rohitabrahamgeorge.github.io/ai-with-george/privacy.html |
 
 **One rule: never put the Muse code or join link in this repo.** The repo is public, and so is its history. The code and link live only in the giveaway email inside Kit.
@@ -17,7 +18,7 @@ The site is plain files with no server. The newsletter runs on [Substack](https:
 
 | Form on the site | What it asks for | Where it goes | What the person gets |
 | --- | --- | --- | --- |
-| Newsletter (main page and links page) | email | Substack's signup page, with the email filled in. They press Subscribe there | the newsletter |
+| Newsletter (newsletter page, main page and links page) | email | Substack's signup page, with the email filled in. They press Subscribe there | the newsletter |
 | Giveaway, while it's open | first name and email | Kit. The thank-you panel then offers the newsletter, on the same Substack page | the code, the join link and the steps from Kit, and the newsletter if they add it |
 | Giveaway, once it's closed | email | Substack's signup page only | the newsletter |
 
