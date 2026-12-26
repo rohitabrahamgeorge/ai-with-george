@@ -17,11 +17,13 @@ The site is plain files with no server. The newsletter runs on [Substack](https:
 
 | Form on the site | What it asks for | Where it goes | What the person gets |
 | --- | --- | --- | --- |
-| Newsletter (main page and links page) | email | Substack, where they finish signing up | the newsletter |
-| Giveaway, while it's open | first name and email | Kit, and the email is also added to Substack | the code, the join link and the steps from Kit, then the newsletter |
-| Giveaway, once it's closed | email | Substack only | the newsletter |
+| Newsletter (main page and links page) | email | Substack's signup page, with the email filled in. They press Subscribe there | the newsletter |
+| Giveaway, while it's open | first name and email | Kit. The thank-you panel then offers the newsletter, on the same Substack page | the code, the join link and the steps from Kit, and the newsletter if they add it |
+| Giveaway, once it's closed | email | Substack's signup page only | the newsletter |
 
 The giveaway email is the Kit form's **confirmation email**, which has a button to confirm the address. The code is in that email itself, so people have it whether they press the button or not.
+
+The site can't add people to Substack by itself: Substack checks for bots, so each person presses Subscribe on its page. Substack also asks publishers not to add people collected only through a giveaway. That's why the giveaway and the newsletter are separate choices.
 
 The two lists are separate. Someone who unsubscribes from one is still on the other.
 
@@ -36,7 +38,7 @@ The two lists are separate. Someone who unsubscribes from one is still on the ot
    Press **Commit changes**.
 3. Go to **Settings > Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**, and press **Save**. The site is live in a few minutes.
 
-**Test before you post about it.** On your phone, sign up on the giveaway page with an address that isn't on either list. Check that the email arrives, the button opens Muse, and you show up in both Kit and Substack. Then sign up on the newsletter form with a second address and check that it shows up in Substack.
+**Test before you post about it.** On your phone, sign up on the giveaway page with an address that isn't on either list. Check that the email arrives, the button opens Muse, and you show up in Kit. Press the newsletter button on the thank-you panel, then Subscribe, and check that you show up in Substack. Then sign up on the newsletter form with a second address and check that it shows up in Substack.
 
 If you test the giveaway with the same address twice within 12 hours, Kit won't send the email again. Use another address, or delete yourself from Kit first.
 
@@ -57,15 +59,9 @@ Write and send newsletters in Substack, at https://aiwithgeorge.substack.com. Do
 
 The Sunday roundup goes out at 11 AM IST. Check the time zone when you schedule it. If you don't write and schedule it, no roundup goes out.
 
-## If giveaway signups are missing from Substack
+## If someone is in Kit but not in Substack
 
-Copy them over by hand:
-
-1. In Kit, export your subscribers as a CSV file. Include both confirmed and unconfirmed people.
-2. Take out anyone who has unsubscribed from Kit or Substack, and anyone who didn't sign up through your forms.
-3. Import the file into Substack.
-
-Only import people who signed up. Never add a list from anywhere else.
+They took the code and didn't add the newsletter. Leave them off Substack: only people who chose the newsletter should be on that list.
 
 ## If something is wrong
 

@@ -1,7 +1,8 @@
 // Signup forms for every page.
-// Newsletter forms go to Substack, and the visitor finishes on Substack's own page.
-// Giveaway forms go to Kit (kit.com), which emails the code. Once Kit says yes, the address is
-// also copied to Substack. When the giveaway is closed, its forms become newsletter forms.
+// Newsletter forms open Substack's signup page with the address filled in, and the visitor presses
+// Subscribe there. Substack checks for bots, so it ignores signups sent in the background.
+// Giveaway forms go to Kit (kit.com), which emails the code. The thank-you panel then has a button
+// to that same Substack page. When the giveaway is closed, its forms become newsletter forms.
 // These three lines are the only ones to edit:
 const SUBSTACK = "aiwithgeorge.substack.com"; // your Substack address
 const GIVEAWAY_FORM_ID = "10384603"; // the number in the giveaway form's address in Kit
@@ -22,38 +23,7 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
   const kitEndpoint = String(setting("SIGNUP_ENDPOINT", "")).trim() || (kitId && `https://app.kit.com/forms/${kitId}/subscriptions`);
 
   const substack = String(setting("SUBSTACK", SUBSTACK)).trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
-  const substackEndpoint = substack && `https://${substack}/api/v1/free?nojs=true`;
-  const substackFields = email => { // the same fields Substack's own embedded form sends
-    const page = location.origin + location.pathname;
-    return { email, source: "embed", first_url: page, current_url: page };
-  };
-
-  // Newsletter signup: a normal form post in this tab, so Substack's page takes over from here.
-  const goToSubstack = address => {
-    const post = document.createElement("form");
-    post.method = "POST";
-    post.action = substackEndpoint;
-    post.hidden = true;
-    Object.entries(substackFields(address)).forEach(([key, value]) => {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = key;
-      input.value = value;
-      post.append(input);
-    });
-    document.body.append(post);
-    post.submit();
-    addEventListener("pageshow", () => post.remove(), { once: true });
-  };
-
-  // Giveaway signup: a copy sent in the background. The browser can't read Substack's answer,
-  // so the page never says anything about it, and a failure changes nothing.
-  const copyToSubstack = async address => {
-    if (!substackEndpoint) return;
-    try {
-      await fetch(substackEndpoint, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: new URLSearchParams(substackFields(address)) });
-    } catch { /* the giveaway signup itself went through */ }
-  };
+  const substackPage = email => `https://${substack}/subscribe?email=${encodeURIComponent(email)}`;
 
   const CONTACT = "aiwithgeorge@proton.me";
   const EMAIL = /^[a-z0-9_][a-z0-9._%+'-]*@([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i;
@@ -86,7 +56,7 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
     const status = form.querySelector("[data-signup-status]");
     const email = form.elements.email;
     const isGiveaway = form.dataset.source === "giveaway" && open;
-    const endpoint = isGiveaway ? kitEndpoint : substackEndpoint;
+    const endpoint = isGiveaway ? kitEndpoint : substack;
     const nameField = form.elements.first_name;
     const name = isGiveaway ? nameField : null; // only Kit takes a name
     if (nameField && !name) [nameField, ...nameField.labels].forEach(el => { el.hidden = true; });
@@ -169,7 +139,11 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
     };
 
     const succeed = address => {
-      if (panel) panel.querySelectorAll("[data-email]").forEach(el => { el.textContent = address; });
+      if (panel) {
+        panel.querySelectorAll("[data-email]").forEach(el => { el.textContent = address; });
+        panel.querySelectorAll("[data-newsletter]").forEach(el => { el.hidden = !substack; });
+        if (substack) panel.querySelectorAll("a[data-newsletter-link]").forEach(el => { el.href = substackPage(address); });
+      }
       form.reset();
       say("success", `Done. My email with the code and the join link is on its way to ${address}. ${HEARD}`);
       if (panel) return showPanel();
@@ -216,7 +190,7 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
       if (!isGiveaway) { // stays busy: the page is about to change
         setBusy(true);
         say("sending", "Taking you to Substack to finish...");
-        return goToSubstack(address);
+        return location.assign(substackPage(address));
       }
 
       const body = new FormData(); // the same fields Kit's own embedded form sends
@@ -252,7 +226,6 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
       if (answer.check) return sendToCheck(answer.check); // stays busy: the page is about to change
       setBusy(false);
       if (answer.ok) {
-        copyToSubstack(address); // not awaited on purpose
         return succeed(address);
       }
       say("error", answer.error);

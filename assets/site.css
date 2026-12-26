@@ -95,6 +95,10 @@ input[aria-invalid=true]{border:2.5px solid var(--red)}
 .reward li{counter-increment:r;position:relative;padding:12px 0 12px 40px;border-top:1.5px solid var(--ink)}
 .reward li::before{content:counter(r);position:absolute;left:2px;top:.42em;font:900 italic 1.9rem/1 var(--serif);font-variant-numeric:lining-nums}
 .reward b{font-weight:800}
+.reward:not([hidden])~.fine:has(.closed) .open{display:none}
+.join{margin-top:14px;padding-top:16px;border-top:1.5px solid var(--ink)}
+.join h4{font:800 1.25rem/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:6px}
+.join .btn{width:100%;margin-top:14px}
 .reward-note{padding-top:12px;border-top:1.5px solid var(--ink);font-size:.95rem}
 form[data-state=success]>:not(.status),.ticket-form:has([data-state=success]) .ticket-intro{display:none}
 form[data-state=success] .status{margin-top:0}

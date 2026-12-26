@@ -148,6 +148,9 @@ html[data-giveaway="closed"] .wrap>.foot{border-top:0}
 .todo li+li{border-top:1.5px solid var(--rule)}
 .todo li::before{content:counter(t);position:absolute;left:0;top:.4375rem;font:italic 900 1.625rem/1.1 var(--serif);font-variant-numeric:lining-nums;color:var(--cobalt)}
 .todo strong{font-weight:750}
+.join{border-top:1.5px solid var(--ink);margin:0 1rem;padding:1rem 0 1.25rem;line-height:1.45}
+.join h3{font-size:1.375rem;margin-bottom:.375rem}
+.join .btn{width:calc(100% - 4px);margin-top:.875rem}
 .todo-note{font-size:.875rem;line-height:1.45;border-top:1.5px solid var(--ink);margin:.375rem 1rem 0;padding:.75rem 0 1rem}
 .after .btn{width:calc(100% - 4px);margin-top:1.25rem}
 .btn.plain{background:#fff}
