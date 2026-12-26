@@ -208,30 +208,62 @@ html[data-giveaway="closed"] .wrap>.foot{border-top:0}
 @media (min-width:960px){.uses dl>div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;align-items:baseline}.uses dd{margin-top:0}}
 @media (min-width:700px) and (max-width:959px){.band h2{font-size:2.25rem}}
 /* ---------- newsletter/ ---------- */
+.nl .wrap{padding-inline:1.25rem}
+.nl .hero .wrap.main{padding-bottom:2.75rem}
 .nl .hero h1 em{display:block;white-space:nowrap;font-size:1.32em;line-height:1;color:var(--cobalt);margin-top:.06em}
-.nl .claim{margin-top:1.25rem;scroll-margin-top:1rem}
-.gets{margin-top:1.75rem;border-bottom:1.5px solid var(--ink)}
-.gets>div{border-top:1.5px solid var(--ink);padding:.75rem 0;display:grid;grid-template-columns:7rem 1fr;gap:.75rem;align-items:baseline}
+.nl .hero .sticker{position:static;margin-top:.5rem}
+.nl .hero h1{margin-top:1.25rem}
+.nl .hero .lede{font-size:1.0625rem;margin-top:1.125rem;text-wrap:pretty}
+.nl .claim{margin-top:1.75rem;scroll-margin-top:1rem}
+.nl .panel{padding:1.375rem 1.125rem 1.5rem}
+.nl .panel h2{margin-bottom:1.125rem}
+.nl .panel label{margin-bottom:.4375rem}
+.nl .panel input{margin-bottom:1rem}
+.nl .panel .btn{padding-inline:.5rem}
+.nl .panel .terms{margin-top:1.25rem;text-wrap:pretty}
+.gets{margin-top:2.5rem;border-bottom:1.5px solid var(--ink)}
+.gets>div{border-top:1.5px solid var(--ink);padding:.9375rem 0;display:grid;grid-template-columns:6.25rem 1fr;gap:.875rem;align-items:baseline}
 .gets dt{font-weight:850;font-size:1.125rem;letter-spacing:-.03em}
-.gets dd{line-height:1.4}
-.inside .clock{font-size:1.0625rem;line-height:1.5;max-width:28rem;margin-top:1rem}
-.sheet{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--yellow);margin:2rem 6px 0 0;padding:1.125rem 1rem 1.25rem}
-.sheet .from{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.35;color:var(--muted);padding-bottom:1rem;border-bottom:1.5px solid var(--ink)}
+.gets dd{line-height:1.45;text-wrap:pretty}
+.nl .band{padding-block:3.5rem}
+.inside h2 em{display:block}
+.inside .clock{font-size:1.0625rem;line-height:1.5;max-width:28rem;margin-top:1.125rem;text-wrap:pretty}
+.sheet{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--yellow);margin:2.25rem 6px 0 0;padding:1.25rem 1.125rem 1.375rem}
+.sheet .from{display:flex;align-items:center;gap:.75rem;font-size:.875rem;line-height:1.35;color:var(--muted);padding-bottom:1.125rem;border-bottom:1.5px solid var(--ink)}
 .sheet .from img{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%}
 .sheet .from strong{display:block;font-weight:750;font-size:1rem;color:var(--ink)}
-.sheet li{padding:1rem 0}
+.sheet li{padding:1.125rem 0}
 .sheet li+li{border-top:1.5px solid var(--rule)}
 .sheet h3{font-size:1.3125rem;line-height:1.15}
-.sheet li p{margin-top:.3125rem;line-height:1.45}
-.sheet .sign{font:italic 900 1.625rem/1 var(--serif);color:var(--cobalt);border-top:1.5px solid var(--ink);padding-top:1.125rem}
-.also{margin-top:1.5rem;font-size:.9375rem}
-@media (max-width:699px){.nl .hero .sticker{position:static}.nl .hero h1{margin-top:.75rem}}
+.sheet li p{margin-top:.4375rem;line-height:1.45;text-wrap:pretty}
+.sheet .sign{font:italic 900 1.625rem/1 var(--serif);color:var(--cobalt);border-top:1.5px solid var(--ink);padding-top:1.25rem}
+.nl .deal .me{width:calc(100% - 6px);margin-bottom:2.25rem}
+.nl .deal .say{margin-top:1.125rem;text-wrap:pretty}
+.nl .deal li{padding:.875rem 0;text-wrap:pretty}
+.nl .deal li:last-child{padding-bottom:0}
+.ask{margin-top:1rem;line-height:1.5}
+.ask a{display:inline-block;text-underline-offset:.2em}
+.also{margin-top:1.5rem;font-size:.9375rem;text-wrap:pretty}
+@media (max-width:349px),(min-width:700px) and (max-width:767px){.nl .panel .btn{font-size:1.0625rem}}
+@media (max-width:699px){.nl .foot{justify-content:space-between;gap:0 .625rem}}
 @media (min-width:700px){
- .nl .hero .wrap.main{padding-bottom:3.5rem}
- .nl .claim{margin-top:0}
- .gets{grid-column:1;grid-row:2;align-self:end;margin-top:2.25rem}
- .inside .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);column-gap:clamp(2.25rem,5vw,5rem);align-items:center}
+ /* the same two columns all the way down, so every section lines up */
+ .nl .wrap{padding-inline:clamp(1.75rem,3vw,2.5rem)}
+ .nl :is(.hero .wrap.main,.band .wrap){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto;column-gap:clamp(2.25rem,5vw,4.5rem)}
+ .nl .hero .wrap.main{align-items:center;padding-block:1.75rem 4rem}
+ .nl .hero .sticker{margin-top:0}
+ .nl .hero h1{font-size:clamp(2.125rem,5vw,3.75rem);margin-top:1.375rem}
+ .nl .hero .lede{font-size:1.1875rem;margin-top:1.375rem}
+ .nl .claim{grid-column:2;grid-row:1;margin-top:0}
+ .nl .panel{padding:1.75rem 1.5rem}
+ .gets{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,2.5rem);margin-top:3.25rem;border-bottom:0}
+ .gets>div{display:block;padding:1.125rem 0 0}
+ .gets dt{font-size:1.25rem}
+ .gets dd{margin-top:.375rem}
+ .nl .band{padding-block:5rem}
+ .nl .inside .wrap{align-items:center}
  .sheet{margin-top:0;padding:1.75rem 1.75rem 1.875rem}
- .sheet h3{font-size:1.5rem}
+ .sheet h3{font-size:1.4375rem}
+ .nl .deal .me{width:min(calc(100% - 6px),28rem);margin:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
