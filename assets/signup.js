@@ -22,7 +22,7 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
   const testEndpoint = String(setting("SIGNUP_ENDPOINT", "")).trim();
   const endpointFor = list => testEndpoint || (ids[list] && `https://app.kit.com/forms/${ids[list]}/subscriptions`);
 
-  const CONTACT = "george@edbound.ai";
+  const CONTACT = "aiwithgeorge@proton.me";
   const EMAIL = /^[a-z0-9_][a-z0-9._%+'-]*@([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i;
   const TIMEOUT = setting("SIGNUP_TIMEOUT", 20000);
   const HEARD = `If it isn't there in 10 minutes, look in spam and Promotions, or email ${CONTACT}.`;
