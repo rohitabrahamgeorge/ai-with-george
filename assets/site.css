@@ -242,6 +242,8 @@ details[open]>summary::after{content:"\2212"}
   .give-head h2{grid-row:1/3}
   .give-head h2 .sticker{font-size:1.1rem}
   .give-line{font-size:clamp(2.9rem,4.9vw,4.4rem);white-space:nowrap}
+  [data-giveaway="closed"] .give-line{white-space:normal}
+  [data-giveaway="closed"] .give-head{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
   .give-head p{grid-column:2;grid-row:2;margin:16px 0 0;font-size:1.08rem}
   .give-cta{grid-column:2;grid-row:1;justify-self:start;margin-top:24px}
   .billion{margin:36px 0 0}

@@ -1,9 +1,12 @@
-// Signup forms for every page. They post to two Kit (kit.com) forms, and Kit sends the emails.
+// Signup forms for every page.
+// Newsletter forms go to Substack, and the visitor finishes on Substack's own page.
+// Giveaway forms go to Kit (kit.com), which emails the code. Once Kit says yes, the address is
+// also copied to Substack. When the giveaway is closed, its forms become newsletter forms.
 // These three lines are the only ones to edit:
+const SUBSTACK = "aiwithgeorge.substack.com"; // your Substack address
 const GIVEAWAY_FORM_ID = "10384603"; // the number in the giveaway form's address in Kit
-const NEWSLETTER_FORM_ID = "10384607"; // the number in the newsletter form's address in Kit
 const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left on the code
-// While an ID is empty, its forms say that signups are not open yet.
+// While the address or the number is empty, its forms say that signups are not open yet.
 // Never put the referral code or join link here: this file is public. They live in Kit's email.
 
 (() => {
@@ -15,12 +18,42 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
   document.documentElement.dataset.giveaway = open ? "open" : "closed"; // the pages swap their wording on this
 
   const formId = v => (String(v).trim().match(/^(?:.*\/forms\/)?(\d+)(?:\/.*)?$/) || [])[1] || "";
-  const ids = {
-    giveaway: formId(setting("GIVEAWAY_FORM_ID", GIVEAWAY_FORM_ID)),
-    newsletter: formId(setting("NEWSLETTER_FORM_ID", NEWSLETTER_FORM_ID))
+  const kitId = formId(setting("GIVEAWAY_FORM_ID", GIVEAWAY_FORM_ID));
+  const kitEndpoint = String(setting("SIGNUP_ENDPOINT", "")).trim() || (kitId && `https://app.kit.com/forms/${kitId}/subscriptions`);
+
+  const substack = String(setting("SUBSTACK", SUBSTACK)).trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+  const substackEndpoint = substack && `https://${substack}/api/v1/free?nojs=true`;
+  const substackFields = email => { // the same fields Substack's own embedded form sends
+    const page = location.origin + location.pathname;
+    return { email, source: "embed", first_url: page, current_url: page };
   };
-  const testEndpoint = String(setting("SIGNUP_ENDPOINT", "")).trim();
-  const endpointFor = list => testEndpoint || (ids[list] && `https://app.kit.com/forms/${ids[list]}/subscriptions`);
+
+  // Newsletter signup: a normal form post in this tab, so Substack's page takes over from here.
+  const goToSubstack = address => {
+    const post = document.createElement("form");
+    post.method = "POST";
+    post.action = substackEndpoint;
+    post.hidden = true;
+    Object.entries(substackFields(address)).forEach(([key, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = value;
+      post.append(input);
+    });
+    document.body.append(post);
+    post.submit();
+    addEventListener("pageshow", () => post.remove(), { once: true });
+  };
+
+  // Giveaway signup: a copy sent in the background. The browser can't read Substack's answer,
+  // so the page never says anything about it, and a failure changes nothing.
+  const copyToSubstack = async address => {
+    if (!substackEndpoint) return;
+    try {
+      await fetch(substackEndpoint, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: new URLSearchParams(substackFields(address)) });
+    } catch { /* the giveaway signup itself went through */ }
+  };
 
   const CONTACT = "aiwithgeorge@proton.me";
   const EMAIL = /^[a-z0-9_][a-z0-9._%+'-]*@([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i;
@@ -51,15 +84,17 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
   document.querySelectorAll("form[data-signup]").forEach((form, i) => {
     const button = form.querySelector('[type="submit"]');
     const status = form.querySelector("[data-signup-status]");
-    const name = form.elements.first_name;
     const email = form.elements.email;
     const isGiveaway = form.dataset.source === "giveaway" && open;
-    const endpoint = endpointFor(isGiveaway ? "giveaway" : "newsletter");
+    const endpoint = isGiveaway ? kitEndpoint : substackEndpoint;
+    const nameField = form.elements.first_name;
+    const name = isGiveaway ? nameField : null; // only Kit takes a name
+    if (nameField && !name) [nameField, ...nameField.labels].forEach(el => { el.hidden = true; });
     const panelFor = selector => {
       const next = form.nextElementSibling;
       return next && next.matches(selector) ? next : form.parentElement.querySelector(selector);
     };
-    const panel = isGiveaway ? panelFor("[data-reward]") : panelFor("[data-thanks]");
+    const panel = isGiveaway ? panelFor("[data-reward]") : null;
     if (form.dataset.source === "giveaway" && !open) button.textContent = button.dataset.labelClosed || form.dataset.labelClosed || "Email me AI news and workflows";
     const label = button.textContent;
     let busy = false;
@@ -89,14 +124,14 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
         field.removeAttribute("aria-describedby");
       }
     };
-    [name, email].forEach(f => f.addEventListener("input", () => mark(f, false)));
+    [name, email].filter(Boolean).forEach(f => f.addEventListener("input", () => mark(f, false)));
 
     const problem = () => {
       const address = email.value.trim();
-      const noName = !name.value.trim();
+      const noName = Boolean(name) && !name.value.trim();
       const noEmail = !EMAIL.test(address);
       const better = noEmail || address === accepted ? "" : typo(address);
-      mark(name, noName);
+      if (name) mark(name, noName);
       mark(email, noEmail || Boolean(better));
       if (noName) name.focus(); else if (noEmail || better) email.focus();
       if (noName && noEmail) return "Please add your first name and a valid email address.";
@@ -136,9 +171,7 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
     const succeed = address => {
       if (panel) panel.querySelectorAll("[data-email]").forEach(el => { el.textContent = address; });
       form.reset();
-      say("success", isGiveaway
-        ? `Done. My email with the code and the join link is on its way to ${address}. ${HEARD}`
-        : `Nearly done. I've sent an email to ${address}. Press the button in it to confirm, and new AI developments, news and workflows will come to your inbox. ${HEARD}`);
+      say("success", `Done. My email with the code and the join link is on its way to ${address}. ${HEARD}`);
       if (panel) return showPanel();
       status.tabIndex = -1;
       status.focus({ preventScroll: true });
@@ -180,9 +213,15 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
       if (trap && trap.value) return say("error", `That didn't go through. Please email ${CONTACT} and I'll add you.`);
 
       const address = email.value.trim();
+      if (!isGiveaway) { // stays busy: the page is about to change
+        setBusy(true);
+        say("sending", "Taking you to Substack to finish...");
+        return goToSubstack(address);
+      }
+
       const body = new FormData(); // the same fields Kit's own embedded form sends
       body.append("email_address", address);
-      body.append("fields[first_name]", name.value.trim().slice(0, 80));
+      if (name) body.append("fields[first_name]", name.value.trim().slice(0, 80));
 
       if (panel) panel.hidden = true;
       setBusy(true);
@@ -212,7 +251,10 @@ const GIVEAWAY_OPEN = true;    // change to false when Muse shows no uses left o
 
       if (answer.check) return sendToCheck(answer.check); // stays busy: the page is about to change
       setBusy(false);
-      if (answer.ok) return succeed(address);
+      if (answer.ok) {
+        copyToSubstack(address); // not awaited on purpose
+        return succeed(address);
+      }
       say("error", answer.error);
       if (answer.email) { mark(email, true); email.focus(); } else button.focus();
     });
