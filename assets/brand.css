@@ -1,0 +1,13 @@
+/* Brand foundation, sampled from George's reel. Shared by every page. Do not redefine these per page. */
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-900-italic.woff2") format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --paper:#F0EEEA; --card:#FFFFFF; --ink:#0A0F14; --muted:#4F5661; --rule:#D5D3CE;
+  --cobalt:#1B61EC; --yellow:#F6D93A; --red:#D93A2B; --green:#0F7A6A; --blueprint:#103A66;
+  --sans:"Inter",system-ui,sans-serif;                  /* 800-900, tight tracking, for headlines; 400-500 for body */
+  --serif:"Playfair Display",Georgia,serif;             /* 900 italic only, one accent phrase per headline */
+  --mono:"JetBrains Mono",ui-monospace,monospace;       /* short factual labels only */
+  --shadow:6px 6px 0 var(--ink); --radius:14px;
+}
